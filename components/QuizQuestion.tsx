@@ -1,6 +1,5 @@
 "use client";
 
-
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -34,14 +33,19 @@ export function QuizQuestion({
             variant="outline"
             onClick={() => onSelect(option)}
             className={cn(
-              "h-20 text-lg justify-start gap-4 px-6 rounded-2xl border-2 transition-all hover:border-primary/50 hover:bg-accent/50",
+              "h-auto min-h-[80px] text-lg justify-start items-start gap-4 px-6 py-4 rounded-2xl border-2 transition-all hover:border-primary/50 hover:bg-accent/50 active:scale-95 transition-transform",
               selectedOption === option
-                ? "border-primary bg-primary/10 shadow-[0_0_15px_rgba(var(--primary),0.1)]"
+                ? "border-primary bg-primary/20 scale-[1.02] shadow-[0_0_15px_rgba(var(--primary),0.2)]"
                 : "border-border"
             )}
           >
-            <span className="font-bold text-primary">{labels[index]}.</span>
-            <span className="truncate">{option}</span>
+            <span className="font-bold text-primary mt-1">
+              {labels[index]}.
+            </span>
+
+            <span className="whitespace-normal break-words text-left">
+              {option}
+            </span>
           </Button>
         ))}
       </div>
